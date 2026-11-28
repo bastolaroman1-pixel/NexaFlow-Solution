@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Create an Account</title>
+	<link rel="stylesheet" href="signup.css">
+</head>
+<body>
+	<main class="signup-container">
+		<form class="signup-form" action="#" method="post">
+			<h1>Create an account</h1>
+			<p>Sign up to get started.</p>
+
+			<div class="field">
+				<label for="username">Username</label>
+				<input type="text" id="username" name="username" autocomplete="username" placeholder="Choose a username" required>
+			</div>
+
+			<div class="field">
+				<label for="phone">Phone number</label>
+				<input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 555 000 0000" required>
+			</div>
+
+			<div class="field">
+				<label for="email">Email</label>
+				<input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+			</div>
+
+			<div class="field">
+				<label for="password">Enter your password</label>
+				<input type="password" id="password" name="password" autocomplete="new-password" placeholder="Create a password" required>
+			</div>
+
+			<div class="field">
+				<label for="confirm-password">Re-enter your password</label>
+				<input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" placeholder="Confirm your password" required>
+			</div>
+
+			<button type="submit">Sign up</button>
+            <a href="/index.html"><button type="button">Back</button></a>
+		</form>
+	</main>
+</body>
+</html>
