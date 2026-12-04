@@ -13,7 +13,7 @@
 
 .notes-container{
     display: grid;
-grid-template-columns: repeat(2,1fr);
+grid-template-columns: repeat(3,1fr);
 gap:22px;
 width:90%;
 max-width: 1200px;
@@ -144,7 +144,7 @@ align-items: center;
 }
 
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
     .notes-container {
         grid-template-columns: 1fr;
         width: 92%;
@@ -193,3 +193,65 @@ white-space: nowrap;
     transform: translateY(-2px);
 
 }
+
+.explore-header{
+    display: flex;
+    flex-direction: column;
+   text-align: center;
+   margin: 12px auto;
+   width: 90%;
+   max-width: 1200px;
+
+   
+
+}
+
+.explore-header h1{
+    font-weight: 700;
+    
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+
+.explore-header p{
+
+    color: var(--color-text-muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+
+.category-container{
+    display: flex;
+    
+    gap: 17px;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    padding: 10px 0;
+    }
+
+
+    .branches-container,
+    .semester-container{
+        padding: 12px;
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-bg);
+        font-size: 16px;
+        outline: none;
+        transition: border-color 0.4s ease,
+            box-shadow 0.4s ease;
+
+
+    }
+
+    .branches-container:focus,
+    .semester-container:focus{
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+
