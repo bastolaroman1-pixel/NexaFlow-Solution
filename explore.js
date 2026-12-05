@@ -1,53 +1,25 @@
-const searchInput= document.querySelector(".search-input")
-
-const searchBtn=document.querySelector (".search-btn")
-
-
-
-
-
-// searchBtn.addEventListener("click",function (){
-//     console.log("Search button clicked");
-//     console.log(searchInput.value.trim())
-// })
-
-
-
-// searchBtn.addEventListener("click",function(){
-//     const  searchValue = searchInput.value.trim();
-//     if (searchValue==="") {
-//         console.log("empty search")
-        
-//     }
-
-//     else{
-//         console.log(`Searching for: ${searchValue}`)
-//     }
-// })
-
-
-// objects and array
-
-
 const notes=[
     {
         title:"Data Structures and Algorithms",
         semester:3,
         branch:"BSc.CSIT",
-        faculty:"Computer Science"
+        faculty:"Computer Science",
+        format:"PDF Format"
 
     },
     {
         title:"Digital Logic Design",
         semester:2,
         branch:"BSc.CSIT",
-        faculty:"Electronics"
+        faculty:"Electronics",
+        format:"PDF Format"
     },
     {
 title:"Engineering Mathematics",
 semester:1,
 branch:"BCA",
-faculty:"Mathematics"
+faculty:"Mathematics",
+format:"PDF Format"
 
 
     },
@@ -56,17 +28,85 @@ faculty:"Mathematics"
         title:"Operating Systems",
         semester:4,
         branch:"BSc.CSIT",
-        faculty:"Computer Science"
+        faculty:"Computer Science",
+        format:"PDF Format"
     }
 
 ]
 
 
-notes.forEach(function(note){
-    console.log(note.title);
-    console.log(note.semester)
-    console.log(note.branch)
-    console.log(note.faculty)
-})
+
+
+
+
+
+
+const searchInput=document.querySelector(".search-input")
+const searchBtn=document.querySelector(".search-btn")
+
+const notesContainer=document.querySelector(".notes-container")
+
+function displayNotes(noteList){
+    notesContainer.innerHTML="";
+    if(noteList.length===0){
+        notesContainer.innerHTML=`
+        <p class="no-results">No notes found </p>
+        `
+        return 
+    }
+    noteList.forEach(function(note) {
+
+        notesContainer.innerHTML += `
+            <div class="note-card">
+
+                <div class="note-info">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <h3>${note.title}</h3>
+                    <h4>${note.faculty}</h4>
+                       
+                </div>
+
+                <div class="note-details">
+                    <span>${note.branch}</span>
+                    <span>Semester ${note.semester}</span>
+                    <span> ${note.format}</span>
+                </div>
+
+                <div class="note-action">
+                        
+                        <button type="button">View Details</button>
+                    </div>
+            </div>
+        `;
+    });
+}
+
+
+displayNotes(notes)
+
+
+searchBtn.addEventListener("click", function() {
+
+    
+    const searchValue = searchInput.value.trim().toLowerCase();
+
+    
+    if (searchValue === "") {
+        displayNotes(notes);
+        return;
+    }
+
+    
+    const results = notes.filter(function(note) {
+        return note.title.toLowerCase().includes(searchValue);
+    });
+
+    
+    displayNotes(results);
+});
+
+
+
+
 
 
