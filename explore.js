@@ -46,6 +46,9 @@ const searchBtn=document.querySelector(".search-btn")
 
 const notesContainer=document.querySelector(".notes-container")
 
+const branchesCont=document.querySelector(".branches-container")
+const semesterCont=document.querySelector(".semester-container")
+
 function displayNotes(noteList){
     notesContainer.innerHTML="";
     if(noteList.length===0){
@@ -103,7 +106,44 @@ searchBtn.addEventListener("click", function() {
 
     
     displayNotes(results);
+
+    
 });
+
+let selectedBranch=""
+let selectedSemester=""
+
+let branchesChange=(e)=>{
+     selectedBranch= e.target.value
+    filterNotes();
+}
+
+
+
+let changeSemester=(e)=>{
+    selectedSemester= Number(e.target.value)
+      filterNotes()
+}
+
+
+semesterCont.addEventListener("change",changeSemester);branchesCont.addEventListener("change",branchesChange);
+
+
+ function filterNotes(){
+    if (selectedBranch === "" || selectedSemester === "") {
+    return;
+}
+
+ const filteredNotes=notes.filter(function(note){
+    return note.branch === selectedBranch && note.semester===selectedSemester;
+ })
+ displayNotes(filteredNotes)
+ }
+
+ 
+
+
+
 
 
 
