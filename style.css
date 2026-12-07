@@ -84,6 +84,10 @@ body {
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+
+
+
+
 .nav-link--login {
     color: #334155;
 }
@@ -101,8 +105,24 @@ body {
     background-color: var(--color-border);
 }
 
+.logoutButton{
+background-color: var(--color-primary);
+color:#fff;
+border-radius: var(--radius-md);
+border: none;
+padding:  11px 15px;
+cursor: pointer;
+transition: all 0.3s ease;
+white-space: nowrap;
+}
 
-.nav-cta {
+.logoutButton:hover{
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+
+}
+
+.nav-cta{
     display: inline-flex;
     align-items: center;
     justify-content: center;
